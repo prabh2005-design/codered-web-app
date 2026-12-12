@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudDetect AI — Incident Investigation Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-main">
+        <div class="brand-badge">LIVE TELEMETRY · ZERO-HALLUCINATION GUARD</div>
+        <h1>🔍 CloudDetect AI — Incident Investigation Agent</h1>
+        <p class="subtitle">CODERED '26 · Niveus Solutions Track (PS 02) · Evidence-Cited Root Cause Analysis</p>
+      </div>
+      <div class="header-status" aria-label="System Status">
+        <span class="status-dot"></span>
+        <span>Validator Active</span>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <!-- Incident Selector & Telemetry Panel -->
+      <section class="panel telemetry-panel" aria-labelledby="telemetry-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="telemetry-heading">1. Active Incident &amp; Raw Telemetry</h2>
+            <p class="panel-desc">Select a microservice incident to inspect Prometheus, OTel/Kubelet, and Jaeger evidence.</p>
+          </div>
+          <div class="selector-group">
+            <label for="scenario-select">Incident Scenario</label>
+            <select id="scenario-select">
+              <option value="payment-timeout">Scenario 1: Payment Service Timeout (DB Pool Full)</option>
+              <option value="order-oom">Scenario 2: Order Service Crash (Out of Memory)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="alert-banner" class="alert-banner" role="alert"></div>
+
+        <div id="evidence-grid" class="evidence-grid" aria-label="Tagged Evidence Cards"></div>
+      </section>
+
+      <!-- AI Investigation & Citation Validator Panel -->
+      <section class="panel investigation-panel" aria-labelledby="investigation-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="investigation-heading">2. AI Root-Cause Investigation &amp; Citation Validator</h2>
+            <p class="panel-desc">Every AI claim is deterministically checked against captured raw telemetry tags before human approval.</p>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <button id="run-investigation-btn" type="button" class="btn btn-primary">
+            🚀 Run AI Root-Cause Investigation
+          </button>
+
+          <label class="checkbox-toggle" for="hallucination-checkbox">
+            <input id="hallucination-checkbox" type="checkbox" />
+            <span>Simulate Hallucinated Claim (Test Validator)</span>
+          </label>
+        </div>
+
+        <div id="validator-banner" class="validator-banner hidden" role="status" aria-live="polite"></div>
+
+        <div id="analysis-output" class="analysis-output hidden">
+          <div class="analysis-block">
+            <div class="block-label">Verified Root Cause</div>
+            <p id="root-cause-text" class="root-cause-text"></p>
+          </div>
+
+          <div class="analysis-block">
+            <div class="block-label">Recommended Remediation Command</div>
+            <pre class="command-box"><code id="fix-command-text"></code></pre>
+          </div>
+        </div>
+
+        <div id="blocked-output" class="blocked-output hidden">
+          <div class="block-label">Quarantined AI Draft (Blocked from Execution)</div>
+          <p id="blocked-claim-text" class="blocked-claim-text"></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="approve-btn" type="button" class="btn btn-approve" disabled>
+            👍 Approve &amp; Execute Fix
+          </button>
+          <button id="reject-btn" type="button" class="btn btn-reject" disabled>
+            ❌ Reject Fix
+          </button>
+        </div>
+      </section>
+
+      <!-- Immutable Human Approval Audit Log -->
+      <section class="panel audit-panel" aria-labelledby="audit-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="audit-heading">3. Immutable Human Approval Audit Log</h2>
+            <p class="panel-desc">Human-in-the-loop (HITL) execution ledger for all approved and rejected remediation actions.</p>
+          </div>
+          <span id="audit-count" class="audit-count">0 entries</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th scope="col">Time</th>
+                <th scope="col">Scenario</th>
+                <th scope="col">Decision</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="audit-log-body">
+              <tr id="audit-empty-row">
+                <td colspan="4" class="empty-state">
+                  No remediation decisions recorded yet. Run an investigation and approve or reject the fix.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
